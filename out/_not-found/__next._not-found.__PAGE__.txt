@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[97367,["/_next/static/chunks/0~4-wvzz3dpb-.js","/_next/static/chunks/0d3shmwh5_nmn.js"],"OutletBoundary"]
+3:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen bg-white text-black font-sans px-6 py-36","children":["$","main",null,{"className":"max-w-2xl mx-auto","children":["$","div",null,{"className":"my-20","children":[["$","h1",null,{"className":"text-4xl font-bold mb-2","children":"404"}],["$","h2",null,{"className":"text-2xl font-semibold text-gray-600","children":"Page not found, please check the URL"}]]}]}]}],null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"F5Xxv86gvmynaLsD08-Lg"}
+4:null
