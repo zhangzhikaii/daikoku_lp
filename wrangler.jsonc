@@ -1,7 +1,0 @@
-{
-    "name": "daikoku",
-    "compatibility": "2026-07-31",
-    "assets": {
-        "directory": "./out"
-    }
-}
