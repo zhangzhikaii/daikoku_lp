@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: {
-    default: "Car Life Japan",
-    template: "%s | Car Life Japan",
+    default: "Velox Tokyo",
+    template: "%s | Velox Tokyo",
   },
 };
 

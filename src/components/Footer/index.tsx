@@ -52,7 +52,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-gray-800 text-center text-white py-4 text-sm">
-        © {new Date().getFullYear()} Car Life Japan. All rights reserved.
+        © {new Date().getFullYear()} Velox Tokyo. All rights reserved.
       </div>
     </footer>
   );
