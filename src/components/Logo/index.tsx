@@ -1,6 +1,9 @@
-import Link from "next/link";
-import Image from "next/image";
-import Icon from "../../../public/logo.svg";
+"use client";
+
+import { useEffect, useState } from "react";
+import VeloxTokyoLogo from "./veloxTokyo";
+import CarLifeJapanLogo from "./carLifeJapan";
+import TokyoJDMExperienceLogo from "./tokyoJdmExperience";
 
 type Props = {
   size: number;
@@ -8,15 +11,16 @@ type Props = {
 };
 
 export default function Logo({ size, className }: Props) {
-  return (
-    <Link href="/#top" className={className}>
-      <Image
-        src={Icon}
-        alt="Description"
-        width={size}
-        height={size}
-        className="hover:opacity-70 transition"
-      />
-    </Link>
-  );
+  const [domain, setDomain] = useState("");
+
+  useEffect(() => {
+    setDomain(window.location.hostname);
+  }, []);
+
+  if (domain === "veloxtokyo.com")
+    return <VeloxTokyoLogo size={size} className={className} />;
+  else if (domain === "carlifejapan.com")
+    return <CarLifeJapanLogo size={size} className={className} />;
+
+  return <TokyoJDMExperienceLogo size={size} className={className} />;
 }
