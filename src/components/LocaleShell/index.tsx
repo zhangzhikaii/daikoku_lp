@@ -1,0 +1,50 @@
+import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import { PropsWithChildren } from "react";
+import "@/app/globals.css";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import type { Locale } from "@/i18n/config";
+import { I18nProvider } from "@/i18n/I18nProvider";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const siteName = "Tokyo JDM Experience";
+
+export const shellMetadata: Metadata = {
+  title: {
+    default: siteName,
+    template: `%s | ${siteName}`,
+  },
+};
+
+/** For pages outside a locale layout, where the title template does not apply. */
+export const withSiteName = (title: string) => `${title} | ${siteName}`;
+
+/** The <html> document for one locale. Used by each locale's root layout. */
+export default function LocaleShell({
+  locale,
+  children,
+}: PropsWithChildren<{ locale: Locale }>) {
+  return (
+    <html lang={locale}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <I18nProvider locale={locale}>
+          <Header />
+          {children}
+          <Footer />
+        </I18nProvider>
+      </body>
+    </html>
+  );
+}

@@ -2,13 +2,18 @@
 
 import clsx from "clsx";
 import Image from "next/image";
+import { Fragment } from "react";
 import { useInView } from "react-intersection-observer";
+import { localePath } from "@/i18n/config";
+import { useDictionary, useLocale } from "@/i18n/I18nProvider";
 
 export const TitleSection: React.FC = () => {
   const { ref, inView } = useInView({
     threshold: 0.1,
     triggerOnce: true,
   });
+  const locale = useLocale();
+  const t = useDictionary().hero;
   return (
     <section className="relative w-full" id="top">
       <div ref={ref} className={clsx("grid grid-cols-1", "sm:grid-cols-3")}>
@@ -59,9 +64,17 @@ export const TitleSection: React.FC = () => {
               "lg:text-7xl",
             )}
           >
-            Start your next <br className="md:hidden" />
-            Tokyo car tour <br className="md:hidden" />
-            here
+            {t.titleLines.map((line, i) => (
+              <Fragment key={i}>
+                {i > 0 && (
+                  <>
+                    {" "}
+                    <br className="md:hidden" />
+                  </>
+                )}
+                {line}
+              </Fragment>
+            ))}
           </h1>
           <a
             className={clsx(
@@ -70,9 +83,9 @@ export const TitleSection: React.FC = () => {
               "hover:bg-transparent hover:text-white hover:opacity-100",
               "md:text-xl md:px-4 md:mt-5",
             )}
-            href={"/#spot"}
+            href={localePath(locale, "/#spot")}
           >
-            Book now
+            {t.bookNow}
           </a>
         </div>
       </div>

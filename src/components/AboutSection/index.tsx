@@ -3,12 +3,16 @@
 import clsx from "clsx";
 import Image from "next/image";
 import { useInView } from "react-intersection-observer";
+import { localePath } from "@/i18n/config";
+import { useDictionary, useLocale } from "@/i18n/I18nProvider";
 
 export const AboutSection: React.FC = () => {
   const { ref, inView } = useInView({
     threshold: 0.3,
     triggerOnce: true,
   });
+  const locale = useLocale();
+  const t = useDictionary().about;
   return (
     <section
       ref={ref}
@@ -30,22 +34,17 @@ export const AboutSection: React.FC = () => {
           inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-[30px]",
         )}
       >
-        <h1 className="text-5xl text-black font-bold">About</h1>
+        <h1 className="text-5xl text-black font-bold">{t.title}</h1>
         <div>
-          <h1 className="text-xl text-black">
-            The street racing culture in Tokyo emerged on the network of the
-            Shuto Expressway. As Japan&apos;s economy surged in the 1980s and
-            the expressway expanded, it became a haven for young enthusiasts
-            drawn to high-speed racing and custom car modifications.
-          </h1>
-          <a href="./daikoku/history" className="text-gray-500 hover:underline">
-            More about underground racing culture in Tokyo→
+          <h1 className="text-xl text-black">{t.intro}</h1>
+          <a
+            href={localePath(locale, "/daikoku/history")}
+            className="text-gray-500 hover:underline"
+          >
+            {t.more}
           </a>
         </div>
-        <h1 className="text-xl text-black">
-          Today, while the days of reckless speeding have faded, the spirit of
-          the culture still lives on.
-        </h1>
+        <h1 className="text-xl text-black">{t.outro}</h1>
       </div>
       <div
         className={clsx(

@@ -1,11 +1,9 @@
-import { Activity } from "@/types";
+import { ActivityData } from "@/types";
 
-export const hakone: Activity = {
+// Text: src/i18n/dictionaries/*.ts → activities.hakone
+export const hakone: ActivityData = {
   id: "hakone",
-  title: "Hakone Touge (Coming soon)",
   imageUrl: "/tatsumi-2.jpeg",
   points: [],
   options: [],
-  shortDescription:
-    "Leave the city behind and experience the birthplace of Japan’s drifting culture. flowing through winding curves, surrounded by forest, fresh air, and breathtaking views. Each turn reveals a new perspective, each stretch a moment to connect with the road.",
 };

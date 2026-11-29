@@ -5,11 +5,12 @@ import Icon from "../../../public/logo-veloxtokyo.svg";
 type Props = {
   size: number;
   className?: string;
+  href: string;
 };
 
-export default function VeloxTokyoLogo({ size, className }: Props) {
+export default function VeloxTokyoLogo({ size, className, href }: Props) {
   return (
-    <Link href="/#top" className={className}>
+    <Link href={href} className={className}>
       <Image
         src={Icon}
         alt="Description"

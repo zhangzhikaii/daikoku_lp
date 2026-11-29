@@ -3,13 +3,18 @@
 import { useInView } from "react-intersection-observer";
 import { Card } from "../Card";
 import clsx from "clsx";
-import { activities } from "@/db/activities";
+import { useMemo } from "react";
+import { getActivities } from "@/db/activities";
+import { useDictionary, useLocale } from "@/i18n/I18nProvider";
 
 export const SpotSection: React.FC = () => {
   const { ref, inView } = useInView({
     threshold: 0.1,
     triggerOnce: true,
   });
+  const locale = useLocale();
+  const t = useDictionary().offerings;
+  const activities = useMemo(() => getActivities(locale), [locale]);
   return (
     <section
       ref={ref}
@@ -22,7 +27,7 @@ export const SpotSection: React.FC = () => {
       )}
       id="spot"
     >
-      <h1 className="text-5xl text-black font-bold mb-5">Our offerings</h1>
+      <h1 className="text-5xl text-black font-bold mb-5">{t.title}</h1>
       <div className={clsx("flex flex-col gap-5", "md:flex-row")}>
         {activities.map((activity, i) => {
           return <Card activity={activity} key={i} />;

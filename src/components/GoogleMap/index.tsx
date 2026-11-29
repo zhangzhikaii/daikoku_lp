@@ -2,7 +2,8 @@
 
 import { APIProvider, Map, AdvancedMarker } from "@vis.gl/react-google-maps";
 import { useMemo } from "react";
-import { Activity, PointType, pointType, PointWithPosition } from "@/types";
+import { Activity, PointType, PointWithPosition } from "@/types";
+import { useDictionary } from "@/i18n/I18nProvider";
 import MarkerIcon from "@/components/Marker";
 import { tokyoPosition } from "@/db/points";
 
@@ -56,6 +57,7 @@ type Props = {
 
 export default function GoogleMapComponent({ activity }: Props) {
   const { points } = activity;
+  const pointTypes = useDictionary().pointTypes;
 
   const pointsWithPosition = useMemo(() => {
     return points.reduce<PointWithPosition[]>((acc, point) => {
@@ -127,7 +129,7 @@ export default function GoogleMapComponent({ activity }: Props) {
                             </h3>
 
                             <span className="text-xs text-neutral-500 whitespace-nowrap">
-                              {pointType[point.type]}
+                              {pointTypes[point.type]}
                             </span>
                           </div>
 

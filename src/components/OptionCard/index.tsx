@@ -1,13 +1,13 @@
 "use client";
 
-import { Optioin } from "@/types";
+import { ActivityOption } from "@/types";
 import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 import { PriceElement } from "../PriceElement";
 
 type Props = {
-  option: Optioin;
+  option: ActivityOption;
 };
 
 export const OptionCard: React.FC<Props> = ({ option }) => {

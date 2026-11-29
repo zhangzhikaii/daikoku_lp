@@ -5,12 +5,14 @@ import GoogleMapComponent from "../GoogleMap";
 import SharedLayout from "../SharedLayout";
 import Image from "next/image";
 import { OptionCard } from "../OptionCard";
+import { useDictionary } from "@/i18n/I18nProvider";
 
 type Props = {
   product: Activity;
 };
 
 export const ActivityPageTemplate: React.FC<Props> = ({ product }) => {
+  const t = useDictionary().activityPage;
   return (
     <SharedLayout maxWidth="large">
       <div className="shrink-0">
@@ -32,13 +34,13 @@ export const ActivityPageTemplate: React.FC<Props> = ({ product }) => {
       </header>
 
       <div className="mt-12">
-        <h2 className="text-3xl font-bold mb-2">Route</h2>
+        <h2 className="text-3xl font-bold mb-2">{t.route}</h2>
         <GoogleMapComponent activity={product} />
       </div>
 
       <div className="mt-12">
-        <h2 className="text-3xl font-bold mb-2">Options</h2>
-        <h4>Select an option to view availability and make a booking.</h4>
+        <h2 className="text-3xl font-bold mb-2">{t.options}</h2>
+        <h4>{t.selectOption}</h4>
         {product.options.map((option, index) => (
           <OptionCard key={index} option={option} />
         ))}
