@@ -5,11 +5,16 @@ import Icon from "../../../public/logo-tokyojdmexperence.svg";
 type Props = {
   size: number;
   className?: string;
+  href: string;
 };
 
-export default function TokyoJDMExperienceLogo({ size, className }: Props) {
+export default function TokyoJDMExperienceLogo({
+  size,
+  className,
+  href,
+}: Props) {
   return (
-    <Link href="/#top" className={className}>
+    <Link href={href} className={className}>
       <Image
         src={Icon}
         alt="Description"

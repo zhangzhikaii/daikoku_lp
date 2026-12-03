@@ -2,13 +2,18 @@
 
 import clsx from "clsx";
 import Image from "next/image";
+import { Fragment } from "react";
 import { useInView } from "react-intersection-observer";
+import { localePath } from "@/i18n/config";
+import { useDictionary, useLocale } from "@/i18n/I18nProvider";
 
 export const TitleSection: React.FC = () => {
   const { ref, inView } = useInView({
     threshold: 0.1,
     triggerOnce: true,
   });
+  const locale = useLocale();
+  const t = useDictionary().hero;
   return (
     <section className="relative w-full" id="top">
       <div ref={ref} className={clsx("grid grid-cols-1", "sm:grid-cols-3")}>
@@ -45,23 +50,32 @@ export const TitleSection: React.FC = () => {
       </div>
       <div
         className={clsx(
-          "absolute inset-0 flex items-center justify-center",
+          "absolute inset-0 flex items-center justify-center px-6",
+          "md:px-12",
           "transition-all duration-2000 ease-out",
           inView
             ? "opacity-100 translate-x-0"
             : "opacity-0 translate-x-[-5rem]",
         )}
       >
+        {/*
+          The group shrinks to its longest line, so it is centered as a whole
+          and the button sits at the title's bottom-left. Lines come from the
+          dictionary and never wrap on their own: automatic wrapping would
+          stretch the group to full width and break the centering.
+        */}
         <div className="flex flex-col items-start">
           <h1
             className={clsx(
-              "pointer-events-none text-white font-bold text-4xl drop-shadow",
-              "lg:text-7xl",
+              "pointer-events-none text-white font-bold text-4xl drop-shadow whitespace-nowrap",
+              "lg:text-5xl xl:text-6xl 2xl:text-7xl",
             )}
           >
-            Start your next <br className="md:hidden" />
-            Tokyo car tour <br className="md:hidden" />
-            here
+            <TitleLines lines={t.titleLines.mobile} className="md:hidden" />
+            <TitleLines
+              lines={t.titleLines.desktop}
+              className="hidden md:inline"
+            />
           </h1>
           <a
             className={clsx(
@@ -70,12 +84,26 @@ export const TitleSection: React.FC = () => {
               "hover:bg-transparent hover:text-white hover:opacity-100",
               "md:text-xl md:px-4 md:mt-5",
             )}
-            href={"/#spot"}
+            href={localePath(locale, "/#spot")}
           >
-            Book now
+            {t.bookNow}
           </a>
         </div>
       </div>
     </section>
   );
 };
+
+const TitleLines: React.FC<{ lines: string[]; className: string }> = ({
+  lines,
+  className,
+}) => (
+  <span className={className}>
+    {lines.map((line, i) => (
+      <Fragment key={i}>
+        {i > 0 && <br />}
+        {line}
+      </Fragment>
+    ))}
+  </span>
+);

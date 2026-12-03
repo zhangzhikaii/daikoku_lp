@@ -1,28 +1,14 @@
-type BasePoint<T extends PointType> = {
-  id: number;
-  name: string;
-  type: T;
-  description?: string;
-};
+import type { Dictionary } from "@/i18n/dictionaries";
+import type { VehicleId } from "@/db/pricing";
+
+export type ActivityId = keyof Dictionary["activities"];
+export type PlaceId = keyof Dictionary["places"];
+export type NoteId = keyof Dictionary["notes"];
 
 export type Position = {
   lat: number;
   lng: number;
 };
-
-type PositionPoint<T extends PointType> = BasePoint<T> & {
-  position: Position;
-};
-
-type StopPoint = PositionPoint<"StopPoint"> & { showId: string };
-
-export type PointWithPosition =
-  | PositionPoint<"PassByPoint">
-  | StopPoint
-  | PositionPoint<"StartPoint">
-  | PositionPoint<"DestinationPoint">;
-
-export type Point = PointWithPosition | BasePoint<"Onboard">;
 
 export type PointType =
   | "PassByPoint"
@@ -31,15 +17,35 @@ export type PointType =
   | "DestinationPoint"
   | "Onboard";
 
-export const pointType: Record<PointType, string> = {
-  PassByPoint: "Pass by",
-  StopPoint: "Main stop",
-  StartPoint: "Starting location",
-  DestinationPoint: "Arrive back at",
-  Onboard: "",
+type WithPosition = { position: Position };
+
+type PointOf<Text> =
+  | (Text & { id: number; type: "PassByPoint" } & WithPosition)
+  | (Text & { id: number; type: "StopPoint"; showId: string } & WithPosition)
+  | (Text & { id: number; type: "StartPoint" } & WithPosition)
+  | (Text & { id: number; type: "DestinationPoint" } & WithPosition)
+  | (Text & { id: number; type: "Onboard" });
+
+/** Route point as written in `src/db/activities`: text is referenced by dictionary key. */
+export type PointData = PointOf<{ place: PlaceId; note?: NoteId }>;
+
+/** Route point with text resolved for one locale. */
+export type Point = PointOf<{ name: string; description?: string }>;
+
+export type PointWithPosition = Extract<Point, WithPosition>;
+
+export type Price = {
+  discountPrice?: number;
+  basePrice: number;
 };
 
-export type Optioin = {
+/** Booking option as written in `src/db/activities`. Image and price come from `src/db/pricing.ts`. */
+export type OptionData = {
+  vehicle: VehicleId;
+  url: string;
+};
+
+export type ActivityOption = {
   title: string;
   shortDescription: string;
   url: string;
@@ -47,16 +53,20 @@ export type Optioin = {
   price: Price;
 };
 
-export type Price = {
-  discountPrice?: number;
-  basePrice: number;
+/** Activity as written in `src/db/activities`. Text lives in the dictionaries. */
+export type ActivityData = {
+  id: ActivityId;
+  imageUrl: string;
+  points: PointData[];
+  options: OptionData[];
 };
 
+/** Activity with text resolved for one locale. */
 export type Activity = {
-  id: string;
+  id: ActivityId;
   title: string;
   imageUrl: string;
-  options: Optioin[];
+  options: ActivityOption[];
   shortDescription: string;
   points: Point[];
   price?: Price;

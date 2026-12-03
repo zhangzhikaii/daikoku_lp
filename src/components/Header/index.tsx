@@ -4,11 +4,22 @@ import React, { useEffect, useState } from "react";
 import Logo from "../Logo";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import {
+  localeLabels,
+  localePath,
+  locales,
+  stripLocale,
+  switchLocalePath,
+} from "@/i18n/config";
+import { useDictionary, useLocale } from "@/i18n/I18nProvider";
+import { savePreferredLocale } from "@/i18n/detectLocale";
 
 const Header: React.FC = () => {
   const pathname = usePathname();
+  const locale = useLocale();
+  const t = useDictionary().header;
 
-  const variant = pathname === "/" ? "home" : "default";
+  const variant = stripLocale(pathname) === "/" ? "home" : "default";
 
   const [visible, setVisible] = useState(variant === "default");
   const [scrolled, setScrolled] = useState(false);
@@ -48,19 +59,68 @@ const Header: React.FC = () => {
         <Logo size={100} />
 
         {/* Nav */}
-        <nav className="space-x-6 font-semibold text-md text-black hidden md:block">
-          <Link href="/#about" className="hover:opacity-70 transition">
-            About
-          </Link>
-          <Link href="/#spot" className="hover:opacity-70 transition">
-            Our offerings
-          </Link>
-          <a href="/contact" className="hover:opacity-70 transition">
-            Contact
-          </a>
-        </nav>
+        <div className="flex items-center gap-6">
+          <nav className="space-x-6 font-semibold text-md text-black hidden md:block">
+            <Link
+              href={localePath(locale, "/#about")}
+              className="hover:opacity-70 transition"
+            >
+              {t.about}
+            </Link>
+            <Link
+              href={localePath(locale, "/#spot")}
+              className="hover:opacity-70 transition"
+            >
+              {t.offerings}
+            </Link>
+            <a
+              href={localePath(locale, "/contact")}
+              className="hover:opacity-70 transition"
+            >
+              {t.contact}
+            </a>
+          </nav>
+          <LanguageSwitcher pathname={pathname} label={t.language} />
+        </div>
       </div>
     </header>
+  );
+};
+
+/** Links to the current page in each locale. Hidden on untranslated pages. */
+const LanguageSwitcher: React.FC<{ pathname: string; label: string }> = ({
+  pathname,
+  label,
+}) => {
+  const locale = useLocale();
+
+  if (switchLocalePath(pathname, locale) == null) return null;
+
+  return (
+    <div
+      className="flex items-center gap-1 text-sm font-semibold text-black"
+      aria-label={label}
+    >
+      {locales.map((target, i) => (
+        <React.Fragment key={target}>
+          {i > 0 && <span className="opacity-40">|</span>}
+          {target === locale ? (
+            <span aria-current="true">{localeLabels[target]}</span>
+          ) : (
+            // Plain <a>: each locale has its own root layout, so this is a full page load.
+            <a
+              href={switchLocalePath(pathname, target) ?? "/"}
+              hrefLang={target}
+              lang={target}
+              onClick={() => savePreferredLocale(target)}
+              className="opacity-50 hover:opacity-100 transition"
+            >
+              {localeLabels[target]}
+            </a>
+          )}
+        </React.Fragment>
+      ))}
+    </div>
   );
 };
 

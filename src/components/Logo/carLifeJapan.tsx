@@ -5,11 +5,12 @@ import Icon from "../../../public/logo-carlifejapan.svg";
 type Props = {
   size: number;
   className?: string;
+  href: string;
 };
 
-export default function CarLifeJapanLogo({ size, className }: Props) {
+export default function CarLifeJapanLogo({ size, className, href }: Props) {
   return (
-    <Link href="/#top" className={className}>
+    <Link href={href} className={className}>
       <Image
         src={Icon}
         alt="Description"

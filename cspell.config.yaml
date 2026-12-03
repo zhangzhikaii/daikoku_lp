@@ -5,7 +5,8 @@
     "node_modules",
     "dist",
     "build",
-    "*.log"
+    "*.log",
+    "src/i18n/dictionaries/es.ts"
   ],
   "words": [
     "tsconfig",

@@ -1,18 +1,18 @@
-import SharedLayout from "@/components/SharedLayout";
+import LocaleShell, { withSiteName } from "@/components/LocaleShell";
+import { defaultLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { NotFoundView } from "@/views";
 
+// Rendered as out/404.html for any unknown URL. GitHub Pages serves one
+// 404 page for the whole site, so it uses the default locale.
 export const metadata = {
-  title: "Not found",
+  title: withSiteName(getDictionary(defaultLocale).meta.notFound),
 };
 
 export default function NotFound() {
   return (
-    <SharedLayout>
-      <div className="my-20">
-        <h1 className="text-4xl font-bold mb-2">404</h1>
-        <h2 className="text-2xl font-semibold text-gray-600">
-          Page not found, please check the URL
-        </h2>
-      </div>
-    </SharedLayout>
+    <LocaleShell locale={defaultLocale}>
+      <NotFoundView locale={defaultLocale} />
+    </LocaleShell>
   );
 }

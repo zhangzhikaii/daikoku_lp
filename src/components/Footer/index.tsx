@@ -3,9 +3,13 @@
 import Link from "next/link";
 import Logo from "../Logo";
 import { useEffect, useState } from "react";
+import { localePath } from "@/i18n/config";
+import { useDictionary, useLocale } from "@/i18n/I18nProvider";
 
 export default function Footer() {
   const [domain, setDomain] = useState("");
+  const locale = useLocale();
+  const t = useDictionary().footer;
 
   useEffect(() => {
     setDomain(window.location.hostname);
@@ -29,12 +33,15 @@ export default function Footer() {
         {/* Links */}
         <div className="flex flex-col items-center md:items-start text-white">
           <h3 className="text-sm font-semibold uppercase tracking-wider">
-            Navigation
+            {t.navigation}
           </h3>
           <ul className="mt-4 space-y-2 text-center md:text-left">
             <li>
-              <Link href="/#top" className="hover:underline transition">
-                Home
+              <Link
+                href={localePath(locale, "/#top")}
+                className="hover:underline transition"
+              >
+                {t.home}
               </Link>
             </li>
             <li>
@@ -42,7 +49,7 @@ export default function Footer() {
                 href="/commerce-disclosure"
                 className="hover:underline transition"
               >
-                Commerce Disclosure
+                {t.commerceDisclosure}
               </Link>
             </li>
           </ul>
@@ -68,7 +75,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-gray-800 text-center text-white py-4 text-sm">
-        © {new Date().getFullYear()} {brandName}. All rights reserved.
+        © {new Date().getFullYear()} {brandName}. {t.rightsReserved}
       </div>
     </footer>
   );

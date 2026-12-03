@@ -5,6 +5,8 @@ import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 import { PriceElement } from "../PriceElement";
+import { localePath } from "@/i18n/config";
+import { useLocale } from "@/i18n/I18nProvider";
 
 type Props = {
   activity: Activity;
@@ -12,6 +14,7 @@ type Props = {
 
 export const Card: React.FC<Props> = ({ activity }) => {
   const { id, imageUrl, title, shortDescription, price } = activity;
+  const locale = useLocale();
 
   return (
     <Link
@@ -21,7 +24,7 @@ export const Card: React.FC<Props> = ({ activity }) => {
         "transition-all duration-200 ease-out",
         "hover:ring-5 hover:ring-gray-200",
       )}
-      href={`./activity/${id}`}
+      href={localePath(locale, `/activity/${id}/`)}
     >
       <div className="shrink-0">
         <Image
