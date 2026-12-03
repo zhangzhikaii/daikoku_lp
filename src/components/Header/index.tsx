@@ -12,6 +12,7 @@ import {
   switchLocalePath,
 } from "@/i18n/config";
 import { useDictionary, useLocale } from "@/i18n/I18nProvider";
+import { savePreferredLocale } from "@/i18n/detectLocale";
 
 const Header: React.FC = () => {
   const pathname = usePathname();
@@ -111,6 +112,7 @@ const LanguageSwitcher: React.FC<{ pathname: string; label: string }> = ({
               href={switchLocalePath(pathname, target) ?? "/"}
               hrefLang={target}
               lang={target}
+              onClick={() => savePreferredLocale(target)}
               className="opacity-50 hover:opacity-100 transition"
             >
               {localeLabels[target]}

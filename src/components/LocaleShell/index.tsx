@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import type { Locale } from "@/i18n/config";
 import { I18nProvider } from "@/i18n/I18nProvider";
+import { detectLocaleScript } from "@/i18n/detectLocale";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,10 +33,20 @@ export const withSiteName = (title: string) => `${title} | ${siteName}`;
 /** The <html> document for one locale. Used by each locale's root layout. */
 export default function LocaleShell({
   locale,
+  detectLocale = false,
   children,
-}: PropsWithChildren<{ locale: Locale }>) {
+}: PropsWithChildren<{
+  locale: Locale;
+  /** Redirect to the visitor's preferred language (see src/i18n/detectLocale.ts). */
+  detectLocale?: boolean;
+}>) {
   return (
     <html lang={locale}>
+      {detectLocale && (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: detectLocaleScript() }} />
+        </head>
+      )}
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
