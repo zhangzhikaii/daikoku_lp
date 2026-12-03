@@ -13,7 +13,10 @@ const es: Dictionary = {
     language: "Idioma",
   },
   hero: {
-    titleLines: ["Tu próximo tour", "en auto por Tokio", "empieza aquí"],
+    titleLines: {
+      mobile: ["Tu próximo tour", "en auto por Tokio", "empieza aquí"],
+      desktop: ["Tu próximo tour en auto", "por Tokio empieza aquí"],
+    },
     bookNow: "Reservar",
   },
   about: {

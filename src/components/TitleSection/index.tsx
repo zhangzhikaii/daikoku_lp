@@ -50,31 +50,32 @@ export const TitleSection: React.FC = () => {
       </div>
       <div
         className={clsx(
-          "absolute inset-0 flex items-center justify-center",
+          "absolute inset-0 flex items-center justify-center px-6",
+          "md:px-12",
           "transition-all duration-2000 ease-out",
           inView
             ? "opacity-100 translate-x-0"
             : "opacity-0 translate-x-[-5rem]",
         )}
       >
+        {/*
+          The group shrinks to its longest line, so it is centered as a whole
+          and the button sits at the title's bottom-left. Lines come from the
+          dictionary and never wrap on their own: automatic wrapping would
+          stretch the group to full width and break the centering.
+        */}
         <div className="flex flex-col items-start">
           <h1
             className={clsx(
-              "pointer-events-none text-white font-bold text-4xl drop-shadow",
-              "lg:text-7xl",
+              "pointer-events-none text-white font-bold text-4xl drop-shadow whitespace-nowrap",
+              "lg:text-5xl xl:text-6xl 2xl:text-7xl",
             )}
           >
-            {t.titleLines.map((line, i) => (
-              <Fragment key={i}>
-                {i > 0 && (
-                  <>
-                    {" "}
-                    <br className="md:hidden" />
-                  </>
-                )}
-                {line}
-              </Fragment>
-            ))}
+            <TitleLines lines={t.titleLines.mobile} className="md:hidden" />
+            <TitleLines
+              lines={t.titleLines.desktop}
+              className="hidden md:inline"
+            />
           </h1>
           <a
             className={clsx(
@@ -92,3 +93,17 @@ export const TitleSection: React.FC = () => {
     </section>
   );
 };
+
+const TitleLines: React.FC<{ lines: string[]; className: string }> = ({
+  lines,
+  className,
+}) => (
+  <span className={className}>
+    {lines.map((line, i) => (
+      <Fragment key={i}>
+        {i > 0 && <br />}
+        {line}
+      </Fragment>
+    ))}
+  </span>
+);

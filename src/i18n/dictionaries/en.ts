@@ -14,8 +14,14 @@ const en = {
     language: "Language",
   },
   hero: {
-    /** Each line is broken on small screens. */
-    titleLines: ["Start your next", "Tokyo car tour", "here"],
+    /**
+     * Hero title, one item per line. Lines never wrap on their own, so keep
+     * each line short enough to fit (see TitleSection).
+     */
+    titleLines: {
+      mobile: ["Start your next", "Tokyo car tour", "here"],
+      desktop: ["Start your next Tokyo car tour here"],
+    },
     bookNow: "Book now",
   },
   about: {
